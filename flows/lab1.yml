@@ -1,0 +1,21 @@
+# RELATE flow for Homework 1. Copied into the course repo by make_course_repo.sh.
+# Graded on the server (Docker); the Quarto page only has a Pyodide stand-in
+# for the first question.
+title: "Lab 1 :  From RC Circuits to Spikes"
+description: Simulate membrane charging, add threshold and reset, derive and check a firing-rate curve, and compare reduced models under different inputs
+rules:
+    start:
+    -
+      if_has_role: [student, instructor, ta]
+      may_start_new_session: True
+      may_list_existing_sessions: True
+    access:
+    -
+      permissions: [view, submit_answer, end_session, see_correctness]
+      grade_identifier: quiz1
+      grade_aggregation_strategy: max_grade
+      grading:
+    -
+      credit_percent: 100
+
+groups:

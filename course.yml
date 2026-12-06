@@ -15,5 +15,26 @@ chunks:
         - Test Quarlate workflow for ECE498RE in Spring 2027, taught by Professor Rainer Engelken
         
         - These are companion problems for Jerry's student note on computational neurosicence 
-        [Quiz 1](flow:quiz1)
+
+        ## Week 1 Electrical signals in neurons
+        
+        ### Topics: 
+
+        - Introduce membrane voltage, current, capacitance, and synaptic input, then derive the RC membrane equation from current conservation.
+        
+        - Membrane charging and discharging, the time constant, and responses to current steps 
+
+        ### Computational Lab 
+        [From RC circuits to spikes](flow:lab1)
+
+        ## Week 2  From membrane voltage to spikes
+
+        ### Topics:
+
+        - Leaky integrate-and-fire neurons: threshold, reset, and refractory period. Derive the firing-rate curve for constant input and identify its assumptions
+
+        - Reduced spike generation, including the exponential integrate-and-fire model. Compare responses to different stimuli and identify where a fitted approximation fails. Hodgkin-Huxley is available as an optional notebook
+
+        ### Computational Lab 
+       
 
