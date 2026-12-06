@@ -19,3 +19,13 @@ rules:
       credit_percent: 100
 
 groups:
+-
+  id: qz
+  pages:
+  -
+    type: Page
+    id: intro
+    content: |
+      # Lab 1 :  From RC Circuits to Spikes
+
+      Simulate membrane charging, add threshold and reset, derive and check a firing-rate curve, and compare reduced models under different inputs
