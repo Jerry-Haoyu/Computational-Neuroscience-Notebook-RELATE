@@ -12,7 +12,7 @@ rules:
     access:
     -
       permissions: [view, submit_answer, end_session, see_correctness]
-      grade_identifier: quiz1
+      grade_identifier: lab1
       grade_aggregation_strategy: max_grade
       grading:
     -
