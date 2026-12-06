@@ -7,8 +7,13 @@ chunks:
         weight: 0
     content: |
         # ECE498RE-Test Computational Neuroscience
+
+        Welcome! 
+
         **Note** This site serves two main purposes:
+        
         - Test Quarlate workflow for ECE498RE in Spring 2027, taught by Professor Rainer Engelken
+        
         - These are companion problems for Jerry's student note on computational neurosicence 
         [Quiz 1](flow:quiz1)
 
