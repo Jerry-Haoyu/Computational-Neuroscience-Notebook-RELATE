@@ -64,13 +64,13 @@ groups:
       {{ sub("c", z[0], z[1], "rest") }}'
     answers:
       conv:
-        type: ChoiceAnswer
+        type: ChoicesAnswer
         choices: {{ choices(ans(x[0], x[1], "conv")) }}
       peak:
-        type: ChoiceAnswer
+        type: ChoicesAnswer
         choices: {{ choices(ans(y[0], y[1], "peak")) }}
       rest:
-        type: ChoiceAnswer
+        type: ChoicesAnswer
         choices: {{ choices(ans(z[0], z[1], "rest")) }}
     answer_explanation: '{{ expl("a", x[0], x[1], "conv") }}
 
