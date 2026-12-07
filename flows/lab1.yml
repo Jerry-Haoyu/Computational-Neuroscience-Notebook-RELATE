@@ -44,12 +44,14 @@ groups:
     value: 1
     access_rules:
       add_permissions: [change_answer]
-    prompt: |
-      ## Problem 1: Membrane time constant
+    prompt: '## Problem 1: Membrane time constant
+
 
       A passive membrane obeys
 
+
       $$RC\,\frac{dV}{dt} + V - V_\text{rest} = R\,I(t), \qquad \tau_m = RC .$$
+
 
       Suppose we **{{ d }}** the membrane {% if p == "R" %}resistance $R${% else %}capacitance $C${% endif %}, keeping everything else fixed.
       What happens to
@@ -57,19 +59,18 @@ groups:
       $V(t) - V_\text{rest} = \int_0^t G(t,s)\,R\,I(s)\,ds$?
       {% elif c == "peak" %}the peak of $V(t)$ in response to a square current pulse $I(t) = I_0 > 0$ for $0 \le t \le T$, starting from rest?
       {% else %}the resting potential, i.e. the value $V(t)$ settles to long after the input is switched off?
-      {% endif %}
+      {% endif %}'
     choices:
     - "{% if ans == 'increase' %}~CORRECT~{% endif %}It increases"
     - "{% if ans == 'decrease' %}~CORRECT~{% endif %}It decreases"
     - "{% if ans == 'none' %}~CORRECT~{% endif %}It does not change"
     - "{% if ans == 'depends' %}~CORRECT~{% endif %}It depends on how long $I(t)$ lasts compared with $\\tau_m$"
-    answer_explanation: |
-      {% if d == "increase" %}$\tau_m = RC$ increases.{% else %}$\tau_m = RC$ decreases.{% endif %}
-      {% if c == "conv" %}The Green's function $G(t,s) = \frac{1}{\tau_m} e^{-(t-s)/\tau_m} H(t-s)$ gets {% if d == "increase" %}wider, so the membrane averages the input over a longer window (more smoothing){% else %}narrower, so $V$ follows $I$ more closely (less smoothing){% endif %}.
+    answer_explanation: '{% if d == "increase" %}$\tau_m = RC$ increases.{% else %}$\tau_m = RC$ decreases.{% endif %}
+      {% if c == "conv" %}The Green''s function $G(t,s) = \frac{1}{\tau_m} e^{-(t-s)/\tau_m} H(t-s)$ gets {% if d == "increase" %}wider, so the membrane averages the input over a longer window (more smoothing){% else %}narrower, so $V$ follows $I$ more closely (less smoothing){% endif %}.
       {% elif c == "peak" and p == "R" %}The peak is $R I_0 \left(1 - e^{-T/\tau_m}\right) = \frac{I_0}{C}\,\tau_m\left(1 - e^{-T/\tau_m}\right)$, which grows with $R$: a larger $R$ raises the steady state $R I_0$ by more than the slower charging costs. So the peak {{ d }}s.
       {% elif c == "peak" %}The peak is $R I_0 \left(1 - e^{-T/\tau_m}\right)$. If $T \gg \tau_m$ the capacitor fully charges to $R I_0$ either way, so the peak barely changes; if $T \lesssim \tau_m$ it does not have time to charge, and the peak {% if d == "increase" %}drops{% else %}rises{% endif %}.
       {% else %}Setting $I = 0$ and $dV/dt = 0$ gives $V = V_\text{rest}$, which involves neither $R$ nor $C$. Only how fast $V$ gets there changes.
-      {% endif %}
+      {% endif %}'
 {% endfor %}
 {% endfor %}
 {% endfor %}
